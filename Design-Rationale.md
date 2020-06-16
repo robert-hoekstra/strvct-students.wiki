@@ -9,6 +9,7 @@ And it has been here for decades. Linked data is getting more and more popular a
 Linked Data has always been here for a while. However it is one of the forgotten technologies within the World Wide Web. It is still a vague sandboxing project for most developers. Visualising Linked Data is still something that is considered experimental and therefore a standard for displaying such data is not yet been made.
 
 # The Problem: Visualising Linked Data
+![WallScope Image of a data linked head](https://wallscope.co.uk/assets/static/knowledge-mapping.a8dc1ee.dd39646b96d8905911b46db8a6442272.png)
 WallScope is a company based in Edinburgh. They work a lot with (linked) data. Their main goal is to create a structured vocabulary out of files, documents and all kinds of stuff that holds information. When it comes to knowledge within an organisation. One will surely stumble-upon different kinds of information connected to each other. In other words: Data is related to each other in different ways.
 
 Structuring the data into a structured vocabulary is not a problem anymore for WallScope. It is still time consuming however. And displaying the data is also a problem on it's own. Thus the developers of WallScope came with a concept that would relieve them from endlessly writing vocabularies. But also a tool that would help WallScope and their clients to understand their own Linked Data in a better way.
@@ -60,6 +61,7 @@ Linked Data becomes interesting when multiple computers within an infrastructure
 The Resource Description Framework is a framework that started in 1999. It is a semantic web standard to give meta-descriptions to objects that need to fit the linked Data structure. The meta-description of an object makes up the semantic value of it's position within the dataset. This description is also called a Triple. More about Triples in the next section.
 
 ## Triple Store
+![Information of Predicates](https://sites.google.com/site/restframework/_/rsrc/1468888549106/introduction-to-rdf/socialNetwork.png)
 What makes RDF so strong within linked data is that it is build out of triples. Those triples consist of an object, predicate and a subject. Those three values tell the computer how the object is related to the subject.
 An object can be a parent, sibling or child concept of the subject. Thus if A is parent of B. B is child of A. This kind of logic makes linked data so powerful.
 
@@ -78,6 +80,7 @@ One of the main problems WallScope experienced with their clients is that the cl
 > Design Decision: We decided to start with exploring different kinds of visuals that are possible on the front-end of the application. We ended up with a lot of showcase demo's that were available from the D3.js package. We continued to work on different visuals and ended up with this concept of where the user gets to see the complete dataset in a file tree structure. Combined with a graph like a sunburst. We designed an interactive application that responds to graph and file-tree input.
 
 ## D3
+![D3 Header](https://i.gyazo.com/a77346939a5b0ee876f1be6cbea2a423.jpg)
 This is one of the biggest data visualisation packages out there. We wanted to use D3 because we mainly would work with data that needs to be presented to the user. Rather than creating or editing data at the backend.
 With D3 it is possible to create different kinds of graphs, run multiple iterations on data and control the interaction flow of the user.
 It is mandatory for the user to support JavaScript in the browser. Else it won't work.
@@ -90,6 +93,7 @@ This form of JSON is called JSON-LD, short for JSON Linked Data. Basically it is
 > Design Decision: As far as D3 goes. There are some options like d3.nest that could help us with structuring the data. However we choose for an approach in which we construct and clear the data in our own way. Thus keeping most of the control/overview on our side. Rather than depending on a package.
 
 # The Prototype
+![Image from Gyazo](https://i.gyazo.com/d09e02d0e70850dd6923b153351c53bb.png)
 The prototype is a testing product we designed that brings solutions to the needs created by the subquestions we stated before. After doing a lot of research and experimenting with the data and visuals we started concepting / designing an interface that would be easy to use and self explanatory. Also WallScope stated some requirements for us that should be met in the prototype. Thus we were scoped to an interface where the user has:
 
 * CRUD
@@ -110,6 +114,10 @@ The user can upload data to the database of WallScope by uploading a new .ttl fi
 The main part of our job was to visualise the data that was uploaded to the api. We worked on multiple designs. One of those that really was helpful was the structured filetree. We believe it is one of the most common and understandable ways of representing data in an hierarchy.
 
 However we wanted to add something cool. Something of value. Something that would really add a new experience to exploring data. We already discovered that putting the complete dataset into a graph like a sunburst breaks down your whole computer. But besides that, it makes it unexplorable.
+
+We also add the ability to change the graphs. Thus giving other visuals of the data that might clarify any inconveniences experienced within the sunburst graph.
+![Packed Buble Graph](https://i.gyazo.com/d43c441747840a885890fa9590b0861e.png)
+![Force Graph](https://i.gyazo.com/792947597fa03cf813d62ee108214878.png)
 
 >Design Decision: At this moment we created a new way of using the sunburst graph. When a user enters the application he or she will only see a top to bottom hierarchy of the dataset. When the user selects a node from this list. We will generate a sunburst graph next to it. A sunburst that has the selected node as a parent and shows a few sublevels of children that are related to the displayed parent node. Thus we create a graph that is easy to use, explore and read. And it is also performance wise a great solution!
 
