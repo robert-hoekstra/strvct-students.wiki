@@ -39,20 +39,35 @@ Creating an environment in which the user created it's own TTL file.
  
 ### Accomplishments 
 
-We managed to understand what Linked Data is and how it can be created and used. WallScope supported us with an public API in which we could send requests to. The API provided us with a array of objects. Constructed out of a .ttl file that is uploaded to the API.
+We managed to understand what Linked Data is and how it can be created and used. WallScope supported us with an public API in which we could send requests to. The API provided us with a array of objects. Constructed out of a .ttl file that is uploaded to the API. So we could focus more on the visualizing part of the product. Rather than the CRUD functionality of the product.
 
-> Design Decision: 
+A more in depth explanation of our design and product can be read in the following part of the Design Rationale
 
-At first it was our primary goal to structure the JSON-LD in a way that it became hierarchical of itself. A lot of concepts might share the same concept as a broader 'parent'. And it can also be the other way around of course. We managed to structure the data in a way that we could implement it in our Front-end section of the application.
+> Design Decision: At first it was our primary goal to structure the JSON-LD in a way that it became hierarchical of itself. A lot of concepts might share the same concept as a broader 'parent'. And it can also be the other way around of course. We managed to structure the data in a way that we could implement it in our Front-end section of the application.
 
 
 # What is Linked Data
+Linked Data is a way of storing data in a set. Linked data contains all kinds of objects. Those objects are called concepts. Concepts contain several properties like: URI, note, broader concept, related concepts etc.
+
 ## Why do we use Linked Data
+Linked Data becomes interesting when multiple computers within an infrastructure can share and read their collective linked data. That way computers can add and query data from different locations for different purposes. Thus creating a very rich and valuable infrastructure of information.
+
 ## RDF
+The Resource Description Framework is a framework that started in 1999. It is a semantic web standard to give meta-descriptions to objects that need to fit the linked Data structure. The meta-description of an object makes up the semantic value of it's position within the dataset. This description is also called a Triple. More about Triples in the next section.
+
 ## Triple Store
+What makes RDF so strong within linked data is that it is build out of triples. Those triples consist of an object, predicate and a subject. Those three values tell the computer how the object is related to the subject.
+An object can be a parent, sibling or child concept of the subject. Thus if A is parent of B. B is child of A. This kind of logic makes linked data so powerful.
+
 ## How is the user going to manage Linked Data
+Because WallScope offered us some ways to work with data we could focus more on the visualizing part of the data. Thus at first we added a check if there is already data uploaded. If so, the data will get rendered into a visualisation. However, if there is no data present we want to give the user the ability to upload the data.
+Data needs to be uploaded in a .ttl syntax
+
+> Design Decision: For the duration of the project we focussed on complete datasets and visuals. Thus some functionality like creating, editing, and deleting complete or nodes from the dataset has been left aside.
+We are working on it within the last week of the project.
 
 # How to visualize Linked Data
+Visualizing Linked Data is a pretty complex problem. Because one has to determine how to display the data. There has to be some kind of structure that is more easy to oversee. We ended up by recursively check if concepts share the same parent concept. Then we nest those concepts in the parent concept. Thus creating a hierarchy consisting of 1 parent node splitting up in multiple children that in their turn can be parents as well.
 ## D3
 ## JSON-LD
 
