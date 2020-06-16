@@ -31,8 +31,13 @@ _How do you visualise Linked Data (JSON-lD)_
 * What tools are out there to visualise JSON-LD
 * What are the best ways to visualise complex (large) datasets
 
+_How do we maintain performance when working with large data_
+* What tools can we implement to audit performance
+* What can we do to improve performance 
+
 ## Progress
 ### Points of Improvement
+Elastic search to segment the data even more. For the sake of performance and overview.
 Creating an environment in which the user created its own TTL file.
 
 > Design Decision: After a coaching talk with Laurens. Laurens told us that creating, manipulating structured vocabularies and visualising that data are two complete different complex concepts. Therefore Laurens advised us to narrow the scope to visualising the data. So we discussed that latter with WallScope and WallScope agreed. WallScope also indicated that their problem that needs to be solved is mainly the visualising part. As they struggle with big datasets becoming too complex for the user to understand.
@@ -44,7 +49,6 @@ We managed to understand what Linked Data is and how it can be created and used.
 A more in depth explanation of our design and product can be read in the following part of the Design Rationale
 
 > Design Decision: At first it was our primary goal to structure the JSON-LD in a way that it became hierarchical of itself. A lot of concepts might share the same concept as a broader 'parent'. And it can also be the other way around of course. We managed to structure the data in a way that we could implement it in our Front-end section of the application.
-
 
 # What is Linked Data
 Linked Data is a way of storing data in a set. Linked data contains all kinds of objects. Those objects are called concepts. Concepts contain several properties like: URI, note, broader concept, related concepts etc.
@@ -110,9 +114,47 @@ However we wanted to add something cool. Something of value. Something that woul
 >Design Decision: At this moment we created a new way of using the sunburst graph. When a user enters the application he or she will only see a top to bottom hierarchy of the dataset. When the user selects a node from this list. We will generate a sunburst graph next to it. A sunburst that has the selected node as a parent and shows a few sublevels of children that are related to the displayed parent node. Thus we create a graph that is easy to use, explore and read. And it is also performance wise a great solution!
 
 ## CRUD
+In order to relieve WallScope from repetitive work like converting the most unlikely 'datasets' We wanted to add functionality to the product that let's the user create, edit, update and remove nodes from a dataset.
+We want the user to select a parent node and give them the option to edit that node or to add a new node.
+The user then has to write down the properties for the node such as a description. Because the user selects a parent node, the newly created note is instantly related to that parent and the sibling at the same level. Thus the user can easily add triples to the structured vocabulary!
+
+# How do we maintain performance when working with large data
+CONTENT
+## What tools can we implement to audit performance
+CONTENT AND DECISIONS
+## What can we do to improve performance
+CONTENT AND DECISIONS
 
 # Design Decisions
+This is a list of all the design decisions documented in this design rationale:
+
+> Design Decision: After a coaching talk with Laurens. Laurens told us that creating, manipulating structured vocabularies and visualising that data are two complete different complex concepts. Therefore Laurens advised us to narrow the scope to visualising the data. So we discussed that latter with WallScope and WallScope agreed. WallScope also indicated that their problem that needs to be solved is mainly the visualising part. As they struggle with big datasets becoming too complex for the user to understand.
+
+> Design Decision: At first it was our primary goal to structure the JSON-LD in a way that it became hierarchical of itself. A lot of concepts might share the same concept as a broader 'parent'. And it can also be the other way around of course. We managed to structure the data in a way that we could implement it in our Front-end section of the application.
+
+> Design Decision: For the duration of the project we focussed on complete datasets and visuals. Thus some functionality like creating, editing, and deleting complete or nodes from the dataset has been left aside.
+We are working on it within the last week of the project.
+
+> Design Decision: We decided to start with exploring different kinds of visuals that are possible on the front-end of the application. We ended up with a lot of showcase demo's that were available from the D3.js package. We continued to work on different visuals and ended up with this concept of where the user gets to see the complete dataset in a file tree structure. Combined with a graph like a sunburst. We designed an interactive application that responds to graph and file-tree input.
+
+> Design Decision: As far as D3 goes. There are some options like d3.nest that could help us with structuring the data. However we choose for an approach in which we construct and clear the data in our own way. Thus keeping most of the control/overview on our side. Rather than depending on a package.
+
+> Design Decision: However online storing of the data was not sufficient for us performance wise. We wanted to improve the overall performance of the application by checking if the user has the data already locally stored somewhere. That way the application does not need to fetch the complete dataset first or over and over again. Because of this we added a Mongo database to the application. Which we use to add timestamps to when the data was created/uploaded. It also serves as a check for the client if the data is the same or not.
+
+>Design Decision: At this moment we created a new way of using the sunburst graph. When a user enters the application he or she will only see a top to bottom hierarchy of the dataset. When the user selects a node from this list. We will generate a sunburst graph next to it. A sunburst that has the selected node as a parent and shows a few sublevels of children that are related to the displayed parent node. Thus we create a graph that is easy to use, explore and read. And it is also performance wise a great solution!
+
 # Conclusion
+We think that we learned a lot from WallScope and their STRVCT project. The concept and thus the problem at first was hard to understand. Therefore concepting and developing kicked off a little bit later than we would've hoped. Thus we couldn't develop and improve everything within our concept. We think there are still some issues to be resolved that would really improve the UX for the clients in a way they really can use the product as a service without the help from WallScope. Features such as elastic search, CRUD for linked data and working with multiple sessions and users. Those features would not only improve UX but also productivity within a company.
+We think that the product as it is right now gives the user a nice overview of how structured data is linked to each other. And that this is an easy approach to working with linked data for the less tech savvy people that would be working with this product.
+
 ## Future Improvements
+
+
 # Sources
+[D3 JavaScript Library](https://d3js.org/)
+[W3C About RDF](https://www.w3.org/RDF/)
+[Turtle Syntax .ttl](https://www.w3.org/TeamSubmission/turtle/)
+[Lighthouse Audit Documentation](https://web.dev/lighthouse-performance/)
+[Product Biography](https://github.com/aaraar/strvct/wiki/Product-Biography)
+
 # Attachments
