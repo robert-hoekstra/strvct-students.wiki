@@ -45,13 +45,17 @@ We managed to understand what Linked Data is and how it can be created and used.
 
 At first it was our primary goal to structure the JSON-LD in a way that it became hierarchical of itself. A lot of concepts might share the same concept as a broader 'parent'. And it can also be the other way around of course. We managed to structure the data in a way that we could implement it in our Front-end section of the application.
 
+
 # What is Linked Data
 ## Why do we use Linked Data
 ## RDF
 ## Triple Store
+## How is the user going to manage Linked Data
+
 # How to visualize Linked Data
 ## D3
 ## JSON-LD
+
 # The Prototype
 ## STRVCT
 ## Uploading Data
