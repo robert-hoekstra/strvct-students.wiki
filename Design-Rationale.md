@@ -62,6 +62,7 @@ The Resource Description Framework is a framework that started in 1999. It is a 
 
 ## Triple Store
 ![Information of Predicates](https://sites.google.com/site/restframework/_/rsrc/1468888549106/introduction-to-rdf/socialNetwork.png)
+
 What makes RDF so strong within linked data is that it is build out of triples. Those triples consist of an object, predicate and a subject. Those three values tell the computer how the object is related to the subject.
 An object can be a parent, sibling or child concept of the subject. Thus if A is parent of B. B is child of A. This kind of logic makes linked data so powerful.
 
